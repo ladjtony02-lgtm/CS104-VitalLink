@@ -1,0 +1,1149 @@
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ensign Ghana Foundation | Turning Plastic Waste into Hope</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        ensign: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        },
+                        uniform: {
+                            cream: '#f5e6c8',
+                            brown: '#5c3a21',
+                            gold: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Subtle highlight animation when jumping to Vision or Core Values */
+        @keyframes pulseHighlight {
+            0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.45); }
+            70% { box-shadow: 0 0 0 14px rgba(22, 163, 74, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+        }
+        .highlight-target {
+            animation: pulseHighlight 1.6s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-800 font-sans antialiased selection:bg-ensign-700 selection:text-white">
+
+    <!-- ==================== NAVIGATION HEADER ==================== -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Brand Logo (Adinkra-inspired symbol + Leaf + Typography) -->
+                <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-ensign-50 border border-ensign-200 group-hover:bg-ensign-100 transition-colors">
+                        <!-- Custom Adinkra & Eco Leaf SVG -->
+                        <svg class="w-9 h-9" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <!-- Adinkra-inspired strength & sustainability emblem -->
+                            <path d="M18 14C12 14 10 20 14 24C18 28 24 24 24 18V46C24 40 18 36 14 40C10 44 12 50 18 50" stroke="#14532d" stroke-width="3.5" stroke-linecap="round"/>
+                            <path d="M24 32H11M24 25H14M24 39H14" stroke="#14532d" stroke-width="3" stroke-linecap="round"/>
+                            <!-- Vibrant Eco Leaf -->
+                            <path d="M31 44C31 27 42 16 55 16C55 31 46 44 31 44Z" fill="#22c55e" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round"/>
+                            <path d="M31 44C38 35 45 27 52 20" stroke="#14532d" stroke-width="2.2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block font-display font-extrabold text-lg sm:text-xl leading-tight text-slate-900 tracking-tight">
+                            Ensign Ghana
+                        </span>
+                        <span class="block font-display font-bold text-sm sm:text-base leading-none text-ensign-800">
+                            Foundation
+                        </span>
+                        <span class="block text-[10px] sm:text-[11px] font-medium text-slate-500 mt-0.5">
+                            Turning Plastic Waste into Hope
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-7" aria-label="Main Navigation">
+                    <a href="#home" class="text-sm font-semibold text-ensign-700 border-b-2 border-ensign-700 py-1">
+                        Home
+                    </a>
+
+                    <!-- OUR MISSION DROPDOWN (Includes Vision & Core Values) -->
+                    <div class="relative group" id="mission-dropdown-wrapper">
+                        <button 
+                            type="button" 
+                            id="mission-dropdown-btn"
+                            aria-expanded="false"
+                            aria-haspopup="true"
+                            class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700 hover:text-ensign-700 py-2 transition-colors focus:outline-none">
+                            <span>Our Mission</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 group-hover:text-ensign-700 transition-transform duration-200 group-hover:rotate-180"></i>
+                        </button>
+
+                        <!-- Dropdown Menu Panel -->
+                        <div 
+                            id="mission-dropdown-menu"
+                            class="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 mt-1 w-64 rounded-2xl bg-white shadow-xl border border-slate-100 py-2.5 z-50">
+                            <a href="#mission-overview" onclick="navigateToSection('mission-overview')" class="flex items-start gap-3 px-4 py-3 hover:bg-ensign-50 transition-colors">
+                                <div class="p-2 rounded-lg bg-ensign-100 text-ensign-800 mt-0.5">
+                                    <i data-lucide="target" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold text-slate-900">Our Mission</p>
+                                    <p class="text-xs text-slate-500">Two-part plastic mitigation &amp; recycling</p>
+                                </div>
+                            </a>
+                            <div class="my-1 border-t border-slate-100"></div>
+                            <a href="#vision-card" onclick="navigateToSection('vision-card')" class="flex items-start gap-3 px-4 py-3 hover:bg-ensign-50 transition-colors">
+                                <div class="p-2 rounded-lg bg-amber-100 text-amber-800 mt-0.5">
+                                    <i data-lucide="eye" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold text-slate-900">Vision</p>
+                                    <p class="text-xs text-slate-500">A cleaner, litter-free Ghana</p>
+                                </div>
+                            </a>
+                            <a href="#core-values-card" onclick="navigateToSection('core-values-card')" class="flex items-start gap-3 px-4 py-3 hover:bg-ensign-50 transition-colors">
+                                <div class="p-2 rounded-lg bg-emerald-100 text-emerald-800 mt-0.5">
+                                    <i data-lucide="shield-check" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold text-slate-900">Core Values</p>
+                                    <p class="text-xs text-slate-500">Integrity, stewardship &amp; community</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <a href="#partnerships" class="text-sm font-semibold text-slate-700 hover:text-ensign-700 transition-colors">
+                        Get Involved
+                    </a>
+                    <a href="#impact" class="text-sm font-semibold text-slate-700 hover:text-ensign-700 transition-colors">
+                        Impact
+                    </a>
+                    <a href="#team" class="text-sm font-semibold text-slate-700 hover:text-ensign-700 transition-colors">
+                        Our Team
+                    </a>
+                    <a href="#contact" class="text-sm font-semibold text-slate-700 hover:text-ensign-700 transition-colors">
+                        Contact
+                    </a>
+                    <a href="#donate-modal-trigger" onclick="openActionModal('donate')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-ensign-800 hover:bg-ensign-900 text-white text-sm font-bold shadow-sm hover:shadow transition-all">
+                        <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+                        <span>Donate</span>
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button 
+                        id="mobile-menu-btn" 
+                        type="button" 
+                        aria-label="Toggle Menu"
+                        class="p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+            <a href="#home" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-ensign-800 bg-ensign-50">
+                Home
+            </a>
+
+            <!-- Mobile Accordion for Our Mission -> Vision & Core Values -->
+            <div class="rounded-xl border border-slate-100 overflow-hidden">
+                <button 
+                    type="button" 
+                    id="mobile-mission-toggle"
+                    class="w-full flex items-center justify-between px-3 py-2.5 text-base font-semibold text-slate-800 hover:bg-slate-50">
+                    <span>Our Mission</span>
+                    <i id="mobile-mission-chevron" data-lucide="chevron-down" class="w-5 h-5 text-slate-500 transition-transform duration-200"></i>
+                </button>
+                <div id="mobile-mission-submenu" class="hidden bg-slate-50/80 px-3 py-2 space-y-1.5 border-t border-slate-100">
+                    <a href="#mission-overview" onclick="closeMobileMenu(); navigateToSection('mission-overview')" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-white hover:text-ensign-800">
+                        <i data-lucide="target" class="w-4 h-4 text-ensign-700"></i>
+                        <span>Mission Overview</span>
+                    </a>
+                    <a href="#vision-card" onclick="closeMobileMenu(); navigateToSection('vision-card')" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-white hover:text-ensign-800">
+                        <i data-lucide="eye" class="w-4 h-4 text-amber-600"></i>
+                        <span>Vision</span>
+                    </a>
+                    <a href="#core-values-card" onclick="closeMobileMenu(); navigateToSection('core-values-card')" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-white hover:text-ensign-800">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+                        <span>Core Values</span>
+                    </a>
+                </div>
+            </div>
+
+            <a href="#partnerships" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50">
+                Get Involved
+            </a>
+            <a href="#impact" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50">
+                Impact
+            </a>
+            <a href="#team" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50">
+                Our Team
+            </a>
+            <a href="#contact" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50">
+                Contact
+            </a>
+            <div class="pt-2">
+                <button onclick="closeMobileMenu(); openActionModal('donate')" class="w-full py-3 rounded-xl bg-ensign-800 text-white font-bold text-center shadow">
+                    Donate to Support Bins
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="relative bg-gradient-to-br from-amber-50/70 via-white to-ensign-50/60 pt-6 pb-20 lg:pt-10 lg:pb-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                
+                <!-- Left Visual Scene: Ghanaian Students in Government Uniforms (Brown & Cream) Sorting Plastics -->
+                <div class="lg:col-span-7 relative">
+                    <div class="relative aspect-[8/5] rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-amber-100">
+                        <img src="assets/ghana-school-cleanup.jpg" alt="Ghanaian school students collecting plastic waste beside Ensign Ghana Foundation bins" class="absolute inset-0 w-full h-full object-cover">
+                        <div class="absolute inset-0 flex flex-col opacity-25 mix-blend-multiply pointer-events-none" aria-hidden="true">
+                            <div class="flex-1 bg-red-600"></div>
+                            <div class="relative flex-1 bg-yellow-400">
+                                <span class="absolute inset-0 flex items-center justify-center text-6xl sm:text-8xl font-black text-black">★</span>
+                            </div>
+                            <div class="flex-1 bg-green-700"></div>
+                        </div>
+                        <div class="relative aspect-[8/5] flex items-end p-4 sm:p-6">
+                            <div class="rounded-xl bg-white/90 backdrop-blur-sm px-4 py-3 shadow-lg">
+                                <span class="text-sm font-bold text-slate-900">Students turning plastic waste into action</span>
+                                <span class="block text-xs text-slate-600 mt-0.5">Photo provided by Ensign Ghana Foundation</span>
+                            </div>
+                        </div>
+                        <!-- Custom High-Detail SVG Scene Depicting Ghanaian Basic School Students in Brown & Cream Uniforms -->
+                        <svg viewBox="0 0 800 500" class="hidden" role="img" aria-label="Illustration of school students sorting plastics">
+                            <defs>
+                                <!-- Warm Ghanaian sunlight sky gradient -->
+                                <linearGradient id="ghanaSky" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#e0f2fe"/>
+                                    <stop offset="65%" stop-color="#fef3c7"/>
+                                    <stop offset="100%" stop-color="#fde68a"/>
+                                </linearGradient>
+                                <!-- School compound earth -->
+                                <linearGradient id="compoundGround" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#d6b88d"/>
+                                    <stop offset="100%" stop-color="#b89362"/>
+                                </linearGradient>
+                                <!-- Cream check uniform pattern -->
+                                <pattern id="creamCheck" width="8" height="8" patternUnits="userSpaceOnUse">
+                                    <rect width="8" height="8" fill="#f6e5c3"/>
+                                    <path d="M 8 0 L 0 0 0 8" fill="none" stroke="#d4a359" stroke-width="0.8"/>
+                                </pattern>
+                                <!-- Green Recycling Bin Gradient -->
+                                <linearGradient id="binGreen" x1="0" y1="0" x2="1" y2="0">
+                                    <stop offset="0%" stop-color="#15803d"/>
+                                    <stop offset="50%" stop-color="#16a34a"/>
+                                    <stop offset="100%" stop-color="#14532d"/>
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Sky & Background -->
+                            <rect width="800" height="330" fill="url(#ghanaSky)"/>
+                            
+                            <!-- Distant Ghanaian School Classroom Block (Cream walls, terracotta roof) -->
+                            <rect x="20" y="135" width="440" height="125" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+                            <!-- Classroom Roof -->
+                            <polygon points="10,138 240,95 470,138" fill="#9a3412"/>
+                            <!-- Classroom Windows & Veranda Pillars -->
+                            <rect x="55" y="160" width="45" height="45" rx="3" fill="#78350f"/>
+                            <rect x="130" y="160" width="45" height="45" rx="3" fill="#78350f"/>
+                            <rect x="205" y="160" width="45" height="45" rx="3" fill="#78350f"/>
+                            <rect x="280" y="160" width="45" height="45" rx="3" fill="#78350f"/>
+                            <rect x="355" y="160" width="45" height="45" rx="3" fill="#78350f"/>
+                            <!-- Veranda Columns -->
+                            <rect x="35" y="138" width="10" height="122" fill="#f59e0b"/>
+                            <rect x="185" y="138" width="10" height="122" fill="#f59e0b"/>
+                            <rect x="335" y="138" width="10" height="122" fill="#f59e0b"/>
+                            <rect x="445" y="138" width="10" height="122" fill="#f59e0b"/>
+
+                            <!-- Lush Tropical Trees in School Compound -->
+                            <circle cx="540" cy="120" r="65" fill="#15803d"/>
+                            <circle cx="585" cy="140" r="55" fill="#166534"/>
+                            <circle cx="495" cy="145" r="48" fill="#22c55e"/>
+                            <rect x="532" y="165" width="16" height="95" fill="#5c3a21"/>
+
+                            <circle cx="710" cy="135" r="55" fill="#166534"/>
+                            <circle cx="755" cy="155" r="45" fill="#15803d"/>
+                            <rect x="705" y="175" width="14" height="85" fill="#5c3a21"/>
+
+                            <!-- School Compound Ground -->
+                            <rect y="255" width="800" height="245" fill="url(#compoundGround)"/>
+
+                            <!-- Background Students Collecting Litter -->
+                            <g opacity="0.85">
+                                <circle cx="95" cy="240" r="10" fill="#3b2314"/>
+                                <rect x="85" y="251" width="20" height="24" rx="4" fill="url(#creamCheck)"/>
+                                <rect x="86" y="275" width="18" height="20" fill="#5c3a21"/>
+                                <circle cx="135" cy="242" r="10" fill="#3b2314"/>
+                                <rect x="125" y="253" width="20" height="24" rx="4" fill="url(#creamCheck)"/>
+                                <rect x="126" y="277" width="18" height="20" fill="#5c3a21"/>
+                            </g>
+
+                            <!-- ==================== FOREGROUND CHARACTERS ==================== -->
+                            
+                            <!-- STUDENT 1 (Left - Boy in Cream Check Shirt & Brown Shorts holding bag of sorted plastic bottles) -->
+                            <g transform="translate(155, 195)">
+                                <!-- Legs -->
+                                <rect x="24" y="155" width="14" height="65" rx="6" fill="#4a2c18"/>
+                                <rect x="48" y="155" width="14" height="65" rx="6" fill="#4a2c18"/>
+                                <!-- Brown Uniform Shorts -->
+                                <rect x="18" y="115" width="50" height="48" rx="6" fill="#5c3a21"/>
+                                <!-- Cream Check Government Uniform Shirt -->
+                                <path d="M14 55 C14 45, 72 45, 72 55 L76 118 L10 118 Z" fill="url(#creamCheck)" stroke="#b45309" stroke-width="1.2"/>
+                                <!-- Shirt Collar & Pocket -->
+                                <polygon points="34,48 43,62 52,48" fill="#f6e5c3" stroke="#92400e" stroke-width="1"/>
+                                <rect x="50" y="72" width="14" height="16" rx="2" fill="none" stroke="#92400e" stroke-width="1"/>
+                                <!-- Head & Smiling Face -->
+                                <circle cx="43" cy="26" r="21" fill="#4a2c18"/>
+                                <path d="M24 20 C24 6, 62 6, 62 20 C62 14, 24 14, 24 20 Z" fill="#1c1917"/>
+                                <!-- Eyes & Bright Smile -->
+                                <circle cx="36" cy="24" r="2.3" fill="#ffffff"/>
+                                <circle cx="50" cy="24" r="2.3" fill="#ffffff"/>
+                                <path d="M35 33 Q43 41 51 33" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                                <!-- Arms holding clear bag of plastic bottles -->
+                                <path d="M14 62 Q4 95 26 118" stroke="#4a2c18" stroke-width="12" stroke-linecap="round" fill="none"/>
+                                <path d="M72 62 Q82 95 60 118" stroke="#4a2c18" stroke-width="12" stroke-linecap="round" fill="none"/>
+                                <!-- Clear Collection Bag filled with Plastic Bottles -->
+                                <path d="M15 112 Q43 105 71 112 L78 175 Q43 188 8 175 Z" fill="#ffffff" fill-opacity="0.55" stroke="#cbd5e1" stroke-width="2"/>
+                                <!-- Plastic Bottles inside bag -->
+                                <rect x="24" y="125" width="12" height="32" rx="4" fill="#38bdf8" opacity="0.85" transform="rotate(-12 24 125)"/>
+                                <rect x="42" y="122" width="12" height="34" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1" transform="rotate(8 42 122)"/>
+                                <rect x="32" y="142" width="12" height="28" rx="4" fill="#22c55e" opacity="0.8" transform="rotate(18 32 142)"/>
+                                <rect x="52" y="135" width="11" height="30" rx="4" fill="#38bdf8" opacity="0.85" transform="rotate(-8 52 135)"/>
+                            </g>
+
+                            <!-- STUDENT 2 (Girl in Brown Pinafore Dress over Cream Check Shirt) -->
+                            <g transform="translate(255, 200)">
+                                <!-- Legs -->
+                                <rect x="24" y="152" width="13" height="63" rx="6" fill="#4a2c18"/>
+                                <rect x="47" y="152" width="13" height="63" rx="6" fill="#4a2c18"/>
+                                <!-- Cream Check Blouse -->
+                                <path d="M16 54 C16 44, 68 44, 68 54 L72 110 L12 110 Z" fill="url(#creamCheck)" stroke="#b45309" stroke-width="1.2"/>
+                                <!-- Iconic Ghana Government School Brown Pinafore Dress -->
+                                <path d="M22 52 L30 52 L30 85 L54 85 L54 52 L62 52 L72 158 L12 158 Z" fill="#5c3a21"/>
+                                <!-- Belt & Gold Badge -->
+                                <rect x="18" y="92" width="48" height="7" fill="#422815"/>
+                                <circle cx="53" cy="74" r="4" fill="#f59e0b"/>
+                                <!-- Head & Braided Hair -->
+                                <circle cx="42" cy="25" r="20" fill="#4a2c18"/>
+                                <circle cx="24" cy="14" r="7" fill="#1c1917"/>
+                                <circle cx="60" cy="14" r="7" fill="#1c1917"/>
+                                <path d="M24 18 C24 4, 60 4, 60 18" fill="#1c1917"/>
+                                <!-- Eyes & Smile -->
+                                <circle cx="35" cy="23" r="2.2" fill="#ffffff"/>
+                                <circle cx="49" cy="23" r="2.2" fill="#ffffff"/>
+                                <path d="M35 31 Q42 39 49 31" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                                <!-- Arms reaching toward the recycling bin -->
+                                <path d="M66 60 Q92 78 106 96" stroke="#4a2c18" stroke-width="11" stroke-linecap="round" fill="none"/>
+                                <!-- Plastic bottle in hand -->
+                                <rect x="102" y="84" width="13" height="32" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="1.2" transform="rotate(28 102 84)"/>
+                            </g>
+
+                            <!-- STUDENT 3 (Girl behind bin in Brown Pinafore & Cream Shirt smiling proudly) -->
+                            <g transform="translate(345, 192)">
+                                <!-- Cream Blouse & Brown Pinafore -->
+                                <path d="M16 54 C16 44, 68 44, 68 54 L72 115 L12 115 Z" fill="url(#creamCheck)"/>
+                                <path d="M22 52 L30 52 L30 84 L54 84 L54 52 L62 52 L70 130 L14 130 Z" fill="#5c3a21"/>
+                                <!-- Head -->
+                                <circle cx="42" cy="25" r="20" fill="#4a2c18"/>
+                                <path d="M22 18 C22 4, 62 4, 62 18" fill="#1c1917"/>
+                                <circle cx="35" cy="23" r="2.2" fill="#ffffff"/>
+                                <circle cx="49" cy="23" r="2.2" fill="#ffffff"/>
+                                <path d="M34 31 Q42 39 50 31" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                            </g>
+
+                            <!-- LARGE GREEN DONATED DUSTBIN ("PLASTICS ONLY") -->
+                            <g transform="translate(360, 275)">
+                                <!-- Bin Wheels -->
+                                <circle cx="24" cy="148" r="12" fill="#1e293b"/>
+                                <circle cx="116" cy="148" r="12" fill="#1e293b"/>
+                                <!-- Overflowing Sorted Plastic Bottles at the top -->
+                                <rect x="22" y="-14" width="14" height="32" rx="4" fill="#7dd3fc" stroke="#0284c7" stroke-width="1.2" transform="rotate(-22 22 -14)"/>
+                                <rect x="45" y="-18" width="14" height="34" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2" transform="rotate(10 45 -18)"/>
+                                <rect x="70" y="-15" width="14" height="32" rx="4" fill="#38bdf8" stroke="#0284c7" stroke-width="1.2" transform="rotate(-8 70 -15)"/>
+                                <rect x="92" y="-12" width="14" height="30" rx="4" fill="#86efac" stroke="#15803d" stroke-width="1.2" transform="rotate(24 92 -12)"/>
+                                <!-- Main Bin Body -->
+                                <path d="M8 12 L132 12 L122 142 L18 142 Z" fill="url(#binGreen)" stroke="#14532d" stroke-width="2.5"/>
+                                <!-- Bin Rim -->
+                                <rect x="4" y="4" width="132" height="14" rx="5" fill="#15803d" stroke="#14532d" stroke-width="2"/>
+                                <!-- White Foundation Label on Bin -->
+                                <rect x="26" y="34" width="88" height="74" rx="8" fill="#ffffff"/>
+                                <!-- Recycling Arrows Icon on Label -->
+                                <circle cx="70" cy="54" r="11" fill="#dcfce7"/>
+                                <path d="M65 54 L70 48 L75 54 M70 48 L70 60" stroke="#15803d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <text x="70" y="79" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13" fill="#14532d">PLASTICS</text>
+                                <text x="70" y="95" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13" fill="#15803d">ONLY</text>
+                            </g>
+
+                            <!-- FOUNDATION COORDINATOR / EDUCATOR (Right side guiding students) -->
+                            <g transform="translate(505, 185)">
+                                <!-- Skirt / Trousers -->
+                                <path d="M22 125 L68 125 L74 225 L16 225 Z" fill="#334155"/>
+                                <!-- Foundation Polo Shirt -->
+                                <path d="M16 58 C16 46, 74 46, 74 58 L78 128 L12 128 Z" fill="#166534"/>
+                                <!-- Foundation Emblem on Shirt -->
+                                <circle cx="56" cy="78" r="7" fill="#dcfce7"/>
+                                <!-- Head -->
+                                <circle cx="45" cy="26" r="21" fill="#4a2c18"/>
+                                <!-- Headwrap / Hair -->
+                                <path d="M23 22 C23 4, 67 4, 67 22 C60 15, 30 15, 23 22 Z" fill="#e2e8f0"/>
+                                <!-- Warm Encouraging Smile -->
+                                <circle cx="38" cy="24" r="2.2" fill="#ffffff"/>
+                                <circle cx="52" cy="24" r="2.2" fill="#ffffff"/>
+                                <path d="M37 33 Q45 41 53 33" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                                <!-- Arm placing plastic bottle into the bin -->
+                                <path d="M16 66 Q-14 82 -26 98" stroke="#4a2c18" stroke-width="12" stroke-linecap="round" fill="none"/>
+                                <rect x="-38" y="88" width="14" height="34" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="1.2" transform="rotate(-35 -38 88)"/>
+                            </g>
+                        </svg>
+
+                        <!-- Subtle Caption Pill on Image -->
+                        <div class="absolute bottom-4 left-4 right-4 sm:right-auto bg-white/95 backdrop-blur-sm px-4 py-2 rounded-xl shadow-md border border-ensign-100 flex items-center gap-2.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-ensign-600 animate-pulse"></span>
+                            <span class="text-xs sm:text-sm font-semibold text-slate-800">
+                                Partnering with Ghanaian Schools &amp; Hospitals for Source Separation
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Hero Copy & CTA -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ensign-100 text-ensign-900 text-xs font-bold uppercase tracking-wider">
+                        <i data-lucide="recycle" class="w-4 h-4 text-ensign-700"></i>
+                        <span>Clean Environment • Youth Empowerment</span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] text-slate-900 leading-[1.15] tracking-tight">
+                        MITIGATING PLASTIC LITTER &amp; EMPOWERING GHANA’S YOUTH
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+                        We partner with schools and hospitals across Ghana—donating large dustbins to encourage waste separation, selling bulk sorted plastics to recycling companies, motivating our dedicated sorting team, and reinvesting proceeds back into society.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <a href="#mission-overview" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-ensign-800 hover:bg-ensign-900 text-white font-bold text-sm sm:text-base shadow-lg shadow-ensign-800/20 transition-all">
+                            <span>Explore Our Mission</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <button onclick="openActionModal('partner')" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm sm:text-base border border-slate-200 shadow-sm transition-all">
+                            <i data-lucide="building-2" class="w-4 h-4 text-ensign-700"></i>
+                            <span>Request Bins for Institution</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 OVERLAPPING FEATURE CARDS (Matching Mockup Layout) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-10 lg:mt-12 relative z-10">
+                <a href="#mission-overview" class="group bg-white rounded-2xl p-6 shadow-lg shadow-slate-200/70 border border-slate-100 hover:border-ensign-300 hover:-translate-y-1 transition-all">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-extrabold tracking-wider text-ensign-700 uppercase">01 / Foundation Pillar</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-ensign-700 transition-colors"></i>
+                    </div>
+                    <h2 class="font-display font-extrabold text-lg text-slate-900">1. OUR MISSION</h2>
+                    <p class="text-sm text-slate-600 mt-1">Collecting, sorting, and supplying bulk plastics to recycling companies.</p>
+                </a>
+
+                <a href="#partnerships" class="group bg-white rounded-2xl p-6 shadow-lg shadow-slate-200/70 border border-slate-100 hover:border-ensign-300 hover:-translate-y-1 transition-all">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-extrabold tracking-wider text-amber-700 uppercase">02 / Social Give-Back</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-ensign-700 transition-colors"></i>
+                    </div>
+                    <h2 class="font-display font-extrabold text-lg text-slate-900">2. COMMUNITY IMPACT</h2>
+                    <p class="text-sm text-slate-600 mt-1">Donating dustbins to schools &amp; hospitals and supporting education.</p>
+                </a>
+
+                <button onclick="openActionModal('volunteer')" class="text-left group bg-white rounded-2xl p-6 shadow-lg shadow-slate-200/70 border border-slate-100 hover:border-ensign-300 hover:-translate-y-1 transition-all">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-extrabold tracking-wider text-emerald-700 uppercase">03 / Join the Team</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-ensign-700 transition-colors"></i>
+                    </div>
+                    <h2 class="font-display font-extrabold text-lg text-slate-900">3. GET INVOLVED</h2>
+                    <p class="text-sm text-slate-600 mt-1">Join our motivated sorting team, partner with us, or donate.</p>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== OUR MISSION, VISION & CORE VALUES SECTION ==================== -->
+    <!-- Linked directly from the "Our Mission" Navbar Dropdown -->
+    <section id="mission-overview" class="py-20 bg-white border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-14">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-ensign-50 text-ensign-800 text-xs font-bold uppercase tracking-wider mb-3">
+                    Who We Are &amp; What Drives Us
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900">
+                    Our Mission, Vision &amp; Core Values
+                </h2>
+                <p class="text-slate-600 mt-4 text-base sm:text-lg leading-relaxed">
+                    Ensign Ghana Foundation operates on a sustainable two-part model: tackling plastic pollution at its source while transforming waste into real economic motivation for our sorting team and vital support for Ghanaian communities.
+                </p>
+            </div>
+
+            <!-- Mission Statement Banner -->
+            <div class="bg-gradient-to-r from-ensign-900 to-ensign-800 rounded-3xl p-8 sm:p-10 text-white shadow-xl mb-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-8 space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-white/15 text-ensign-100 text-xs font-bold uppercase tracking-wider">
+                            <i data-lucide="target" class="w-4 h-4"></i>
+                            <span>Our Core Mission</span>
+                        </div>
+                        <h3 class="font-display font-extrabold text-2xl sm:text-3xl leading-snug">
+                            Turning Plastic Waste into Environmental Protection &amp; Community Prosperity
+                        </h3>
+                        <p class="text-ensign-100 text-base leading-relaxed">
+                            Our mission is twofold: first, to mitigate the indiscriminate littering of plastics and its environmental damage by partnering with major institutions—such as schools and hospitals—and donating large dustbins to promote proper waste separation. Second, to collect and sort these plastics in large quantities for sale to recycling companies, using the revenue to motivate our dedicated sorting workforce and give back directly to society.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-4 bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/15 space-y-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center font-bold">1</div>
+                            <p class="text-sm font-semibold">Mitigate litter via institutional bin donations &amp; sensitization.</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-400/20 text-emerald-300 flex items-center justify-center font-bold">2</div>
+                            <p class="text-sm font-semibold">Bulk sort &amp; sell to recyclers to fund team motivation &amp; social impact.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISION & CORE VALUES GRID (Targets for Navbar Dropdown Links) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- VISION CARD (#vision-card) -->
+                <div id="vision-card" class="lg:col-span-5 bg-amber-50/70 rounded-3xl p-8 border border-amber-200/80 shadow-sm flex flex-col justify-between scroll-mt-28">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-amber-500 text-white flex items-center justify-center shadow-md mb-6">
+                            <i data-lucide="eye" class="w-7 h-7"></i>
+                        </div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800">Looking Ahead</span>
+                        <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mt-1 mb-4">
+                            Our Vision
+                        </h3>
+                        <p class="text-slate-700 text-base leading-relaxed mb-6">
+                            To see a cleaner, healthier, and litter-free Ghana where every school, hospital, and community views plastic waste not as a hazard, but as a valuable resource that creates dignified jobs, motivates youth stewardship, and funds essential educational and healthcare needs.
+                        </p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-amber-200/60 flex items-center gap-3">
+                        <i data-lucide="sparkles" class="w-5 h-5 text-amber-600 shrink-0"></i>
+                        <p class="text-xs sm:text-sm font-semibold text-slate-800">
+                            “Clean institutions today, thriving Ghanaian communities tomorrow.”
+                        </p>
+                    </div>
+                </div>
+
+                <!-- CORE VALUES CARD (#core-values-card) -->
+                <div id="core-values-card" class="lg:col-span-7 bg-slate-50 rounded-3xl p-8 border border-slate-200/80 shadow-sm scroll-mt-28">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 rounded-2xl bg-ensign-800 text-white flex items-center justify-center shadow-md shrink-0">
+                            <i data-lucide="shield-check" class="w-7 h-7"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-ensign-700">Our Guiding Principles</span>
+                            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">
+                                Core Values
+                            </h3>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Value 1 -->
+                        <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
+                            <div class="flex items-center gap-2.5 mb-2">
+                                <span class="p-2 rounded-lg bg-ensign-100 text-ensign-800">
+                                    <i data-lucide="leaf" class="w-4 h-4"></i>
+                                </span>
+                                <h4 class="font-display font-bold text-base text-slate-900">Environmental Stewardship</h4>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                Protecting Ghana’s land, drains, and waterways from plastic pollution through proactive source separation.
+                            </p>
+                        </div>
+
+                        <!-- Value 2 -->
+                        <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
+                            <div class="flex items-center gap-2.5 mb-2">
+                                <span class="p-2 rounded-lg bg-amber-100 text-amber-800">
+                                    <i data-lucide="users" class="w-4 h-4"></i>
+                                </span>
+                                <h4 class="font-display font-bold text-base text-slate-900">Team Motivation &amp; Dignity</h4>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                Valuing and fairly rewarding the hardworking sorting teams who make large-scale plastic recovery possible.
+                            </p>
+                        </div>
+
+                        <!-- Value 3 -->
+                        <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
+                            <div class="flex items-center gap-2.5 mb-2">
+                                <span class="p-2 rounded-lg bg-emerald-100 text-emerald-800">
+                                    <i data-lucide="hand-heart" class="w-4 h-4"></i>
+                                </span>
+                                <h4 class="font-display font-bold text-base text-slate-900">Community Give-Back</h4>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                Reinvesting recycling proceeds into educational materials, sanitation bins, and hospital support.
+                            </p>
+                        </div>
+
+                        <!-- Value 4 -->
+                        <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
+                            <div class="flex items-center gap-2.5 mb-2">
+                                <span class="p-2 rounded-lg bg-sky-100 text-sky-800">
+                                    <i data-lucide="handshake" class="w-4 h-4"></i>
+                                </span>
+                                <h4 class="font-display font-bold text-base text-slate-900">Institutional Partnership</h4>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                Collaborating closely with schools, hospitals, and recycling companies for measurable, lasting impact.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PARTNERSHIP WITH SCHOOLS & HOSPITALS SECTION ==================== -->
+    <section id="partnerships" class="py-20 bg-slate-50 border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Text Description (Aligned with Mockup "Our Partnership with Schools") -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-ensign-100 text-ensign-800 text-xs font-bold uppercase tracking-wider">
+                        Institutional Outreach
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 leading-tight">
+                        Our Partnership with Schools &amp; Hospitals
+                    </h2>
+                    <p class="text-slate-600 text-base leading-relaxed">
+                        Large institutions generate significant daily plastic waste. Rather than letting bottles and sachets end up in drains or landfills, <strong>Ensign Ghana Foundation</strong> donates large, clearly labeled dustbins directly to schools and hospitals.
+                    </p>
+                    <p class="text-slate-600 text-base leading-relaxed">
+                        We educate students in their brown and cream uniforms, teachers, and hospital staff on separating plastics at the point of disposal. Our motivated sorting team collects these plastics in bulk, sells them to certified recycling companies, and channels the returns back into supporting the students and communities.
+                    </p>
+
+                    <div class="space-y-3 pt-2">
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-ensign-700 shrink-0 mt-0.5"></i>
+                            <span class="text-sm font-medium text-slate-700">Free donation of heavy-duty “Plastics Only” bins to partner schools &amp; hospitals.</span>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-ensign-700 shrink-0 mt-0.5"></i>
+                            <span class="text-sm font-medium text-slate-700">Scheduled bulk pickups and fair compensation/motivation for our sorting crew.</span>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-ensign-700 shrink-0 mt-0.5"></i>
+                            <span class="text-sm font-medium text-slate-700">Donating books, learning supplies, and sanitation support back to partner schools.</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <button onclick="openActionModal('partner')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-ensign-800 hover:bg-ensign-900 text-white font-bold text-sm shadow-md transition-all">
+                            <span>Partner Your School or Hospital</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Dual Visual Cards (Matching Mockup's 2 Side-by-Side Photos) -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    
+                    <!-- Card 1: Students Separating Plastics into Donated Bins -->
+                    <div class="bg-white rounded-3xl overflow-hidden shadow-md border border-slate-100 flex flex-col">
+                        <div class="bg-amber-50 p-3">
+                            <img src="assets/ghana-school-cleanup.jpg" alt="Ghanaian students collecting plastic waste at their school" class="w-full aspect-[10/7] object-cover rounded-2xl">
+                            <svg viewBox="0 0 400 280" class="hidden" role="img" aria-label="Illustration of students sorting plastics into bins">
+                                <rect width="400" height="280" fill="#fef3c7"/>
+                                <rect y="180" width="400" height="100" fill="#d6b88d"/>
+                                <!-- Two Green Donated Dustbins -->
+                                <rect x="115" y="125" width="75" height="105" rx="6" fill="#15803d"/>
+                                <rect x="125" y="148" width="55" height="42" rx="4" fill="#ffffff"/>
+                                <text x="152" y="167" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="9" fill="#14532d">PLASTICS</text>
+                                <text x="152" y="179" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="9" fill="#14532d">ONLY</text>
+
+                                <rect x="210" y="125" width="75" height="105" rx="6" fill="#16a34a"/>
+                                <rect x="220" y="148" width="55" height="42" rx="4" fill="#ffffff"/>
+                                <text x="247" y="167" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="9" fill="#14532d">PLASTICS</text>
+                                <text x="247" y="179" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="9" fill="#14532d">ONLY</text>
+
+                                <!-- Student Left (Cream Shirt & Brown Shorts) -->
+                                <circle cx="72" cy="95" r="16" fill="#4a2c18"/>
+                                <rect x="54" y="114" width="36" height="48" rx="5" fill="#f6e5c3" stroke="#b45309"/>
+                                <rect x="56" y="162" width="32" height="36" fill="#5c3a21"/>
+                                <rect x="60" y="198" width="10" height="42" fill="#4a2c18"/>
+                                <rect x="74" y="198" width="10" height="42" fill="#4a2c18"/>
+                                <!-- Bottle in hand -->
+                                <rect x="98" y="115" width="10" height="24" rx="3" fill="#38bdf8"/>
+
+                                <!-- Student Right (Brown Pinafore & Cream Shirt) -->
+                                <circle cx="328" cy="95" r="16" fill="#4a2c18"/>
+                                <rect x="310" y="114" width="36" height="45" rx="5" fill="#f6e5c3"/>
+                                <path d="M314 114 L342 114 L348 198 L308 198 Z" fill="#5c3a21"/>
+                                <rect x="316" y="198" width="10" height="42" fill="#4a2c18"/>
+                                <rect x="330" y="198" width="10" height="42" fill="#4a2c18"/>
+                                <rect x="292" y="115" width="10" height="24" rx="3" fill="#bae6fd"/>
+                            </svg>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <span class="text-xs font-bold text-ensign-700 uppercase tracking-wider">Step 1: Source Separation</span>
+                                <h3 class="font-display font-bold text-lg text-slate-900 mt-1">Donating Large Bins to Schools &amp; Hospitals</h3>
+                                <p class="text-sm text-slate-600 mt-2">
+                                    Students and staff easily separate plastic bottles and sachets right on campus, preventing litter before it starts.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Giving Back Books & Educational Supplies to Students -->
+                    <div class="bg-white rounded-3xl overflow-hidden shadow-md border border-slate-100 flex flex-col">
+                        <div class="bg-ensign-50 p-3">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/6/63/Invigilatin_in_kwahu_Tafo%2C_Ghana.jpg" alt="Pupils in a Ghanaian school classroom during an examination" class="w-full aspect-[10/7] object-cover rounded-2xl">
+                            <p class="px-1 pt-2 text-[10px] text-slate-500">Photo: <a href="https://commons.wikimedia.org/wiki/File:Invigilatin_in_kwahu_Tafo,_Ghana.jpg" target="_blank" rel="noopener noreferrer" class="underline">Sasu lydia / Wikimedia Commons (CC BY-SA 4.0)</a></p>
+                            <svg viewBox="0 0 400 280" class="hidden" role="img" aria-label="Illustration of students receiving educational supplies">
+                                <rect width="400" height="280" fill="#dcfce7"/>
+                                <rect y="180" width="400" height="100" fill="#d6b88d"/>
+                                
+                                <!-- Student Left holding Stack of Donated Books -->
+                                <circle cx="115" cy="92" r="16" fill="#4a2c18"/>
+                                <rect x="97" y="112" width="36" height="45" rx="5" fill="#f6e5c3"/>
+                                <path d="M101 112 L129 112 L135 198 L95 198 Z" fill="#5c3a21"/>
+                                <rect x="103" y="198" width="10" height="42" fill="#4a2c18"/>
+                                <rect x="117" y="198" width="10" height="42" fill="#4a2c18"/>
+                                <!-- Stack of Exercise Books -->
+                                <rect x="92" y="132" width="46" height="8" rx="2" fill="#2563eb"/>
+                                <rect x="92" y="140" width="46" height="8" rx="2" fill="#f59e0b"/>
+                                <rect x="92" y="148" width="46" height="8" rx="2" fill="#16a34a"/>
+
+                                <!-- Student Center with Bag of Sorted Bottles -->
+                                <circle cx="200" cy="88" r="16" fill="#4a2c18"/>
+                                <rect x="182" y="108" width="36" height="48" rx="5" fill="#f6e5c3" stroke="#b45309"/>
+                                <rect x="184" y="156" width="32" height="38" fill="#5c3a21"/>
+                                <rect x="188" y="194" width="10" height="44" fill="#4a2c18"/>
+                                <rect x="202" y="194" width="10" height="44" fill="#4a2c18"/>
+                                <!-- Bag of plastics -->
+                                <path d="M180 148 L220 148 L225 195 L175 195 Z" fill="#ffffff" fill-opacity="0.7" stroke="#94a3b8"/>
+                                <rect x="186" y="156" width="9" height="24" rx="3" fill="#38bdf8"/>
+                                <rect x="202" y="158" width="9" height="24" rx="3" fill="#22c55e"/>
+
+                                <!-- Student Right in Cream & Brown Uniform -->
+                                <circle cx="285" cy="92" r="16" fill="#4a2c18"/>
+                                <rect x="267" y="112" width="36" height="48" rx="5" fill="#f6e5c3" stroke="#b45309"/>
+                                <rect x="269" y="160" width="32" height="36" fill="#5c3a21"/>
+                                <rect x="273" y="196" width="10" height="42" fill="#4a2c18"/>
+                                <rect x="287" y="196" width="10" height="42" fill="#4a2c18"/>
+                            </svg>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <span class="text-xs font-bold text-amber-700 uppercase tracking-wider">Step 2: Giving Back</span>
+                                <h3 class="font-display font-bold text-lg text-slate-900 mt-1">Reinvesting in Students &amp; Communities</h3>
+                                <p class="text-sm text-slate-600 mt-2">
+                                    Proceeds from bulk plastic sales motivate our sorting team and fund books, desks, and hygiene supplies for students.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== THE TWO-PART CIRCULAR IMPACT MODEL ==================== -->
+    <section id="impact" class="py-20 bg-white border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wider mb-3">
+                    How Our Two-Part Model Works
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900">
+                    From Plastic Litter to Sustainable Value
+                </h2>
+                <p class="text-slate-600 mt-3 text-base sm:text-lg">
+                    Every plastic bottle collected creates a cycle of environmental protection, youth employment motivation, and social support.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <!-- Step 1 -->
+                <div class="relative bg-slate-50 rounded-3xl p-7 border border-slate-100">
+                    <div class="w-12 h-12 rounded-2xl bg-ensign-800 text-white font-display font-extrabold text-lg flex items-center justify-center mb-5">
+                        01
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Donate Dustbins</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        We supply large, durable plastic collection bins to partner schools and hospitals across Ghana.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative bg-slate-50 rounded-3xl p-7 border border-slate-100">
+                    <div class="w-12 h-12 rounded-2xl bg-ensign-700 text-white font-display font-extrabold text-lg flex items-center justify-center mb-5">
+                        02
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Collect &amp; Sort in Bulk</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Institutions separate plastics at source, and our dedicated team gathers and sorts them in large quantities.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative bg-slate-50 rounded-3xl p-7 border border-slate-100">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-600 text-white font-display font-extrabold text-lg flex items-center justify-center mb-5">
+                        03
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Supply Recyclers</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Sorted plastics are sold in bulk to recycling companies to be transformed into useful new products.
+                    </p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="relative bg-ensign-50 rounded-3xl p-7 border border-ensign-200">
+                    <div class="w-12 h-12 rounded-2xl bg-ensign-900 text-white font-display font-extrabold text-lg flex items-center justify-center mb-5">
+                        04
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Motivate &amp; Give Back</h3>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        Revenue sustains our sorting team’s motivation and funds educational &amp; community welfare projects.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT & GET INVOLVED SECTION ==================== -->
+    <section id="contact" class="py-20 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-ensign-800 text-ensign-200 text-xs font-bold uppercase tracking-wider">
+                        Join the Movement
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight">
+                        Help Us Keep Ghana Clean &amp; Support Our Youth
+                    </h2>
+                    <p class="text-slate-300 text-base leading-relaxed">
+                        Whether you represent a school or hospital needing waste separation bins, a recycling company seeking steady bulk supply, or a supporter wanting to motivate our sorting team, we would love to hear from you.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                            <div class="flex items-center gap-2.5 text-ensign-400 font-bold text-sm mb-1">
+                                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                                <span>Location</span>
+                            </div>
+                            <p class="text-sm text-slate-300">Accra &amp; Partner Regions, Ghana</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                            <div class="flex items-center gap-2.5 text-amber-400 font-bold text-sm mb-1">
+                                <i data-lucide="mail" class="w-4 h-4"></i>
+                                <span>Email Us</span>
+                            </div>
+                            <p class="text-sm text-slate-300">info@ensignghanafoundation.org</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Inquiry Form -->
+                <div class="lg:col-span-6 bg-white text-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                    <h3 class="font-display font-extrabold text-xl text-slate-900 mb-1">Send Us a Message</h3>
+                    <p class="text-sm text-slate-500 mb-6">Partner an institution, join our sorting team, or support our mission.</p>
+
+                    <form id="contact-form" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Full Name</label>
+                                <input type="text" required placeholder="e.g. Kwame Mensah" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-ensign-700 focus:ring-2 focus:ring-ensign-700/20 outline-none text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Inquiry Type</label>
+                                <select class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-ensign-700 focus:ring-2 focus:ring-ensign-700/20 outline-none text-sm bg-white">
+                                    <option>School / Hospital Bin Partnership</option>
+                                    <option>Join the Plastic Sorting Team</option>
+                                    <option>Bulk Recycling Buyer</option>
+                                    <option>Donate / Sponsor Dustbins</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Email or Phone Number</label>
+                            <input type="text" required placeholder="e.g. 024 000 0000 or name@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-ensign-700 focus:ring-2 focus:ring-ensign-700/20 outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Message</label>
+                            <textarea rows="3" required placeholder="Tell us about your school, hospital, or how you would like to support..." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-ensign-700 focus:ring-2 focus:ring-ensign-700/20 outline-none text-sm"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-ensign-800 hover:bg-ensign-900 text-white font-bold text-sm shadow-lg transition-all">
+                            Submit Inquiry
+                        </button>
+                    </form>
+                    <div id="form-feedback" class="hidden mt-4 p-4 rounded-xl bg-ensign-50 border border-ensign-200 text-ensign-900 text-sm font-medium">
+                        Thank you for reaching out to Ensign Ghana Foundation! Our team will contact you shortly.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== OUR TEAM ==================== -->
+    <section id="team" class="py-20 bg-ensign-50/60 border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-white text-ensign-800 text-xs font-bold uppercase tracking-wider">The People Behind Our Mission</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-4">Meet Our Team</h2>
+                <p class="text-slate-600 mt-3">Leadership and education working together for a cleaner, more empowered Ghana.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+                <article class="bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-sm">
+                    <img src="assets/alex-arthur.jpeg" alt="Alex Arthur, Founder and Group CEO" class="w-full h-64 object-cover object-[center_35%]">
+                    <div class="p-6">
+                        <h3 class="font-display font-extrabold text-xl sm:text-2xl leading-tight tracking-tight text-slate-900">Alex Arthur</h3>
+                        <p class="mt-2 text-sm sm:text-[0.95rem] font-bold leading-snug text-ensign-800">Founder &amp; Group Chief Executive Officer</p>
+                        <p class="text-sm text-slate-600 leading-relaxed mt-4">Provides executive leadership for the Foundation’s vision and strategic direction, guiding institutional development, the business portfolio, and its social impact mission.</p>
+                    </div>
+                </article>
+                <article class="bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-sm">
+                    <img src="assets/georgina-tsakpornu.jpeg" alt="Georgina Tsakpornu, General Director" class="w-full h-64 object-cover object-[center_30%]">
+                    <div class="p-6">
+                        <h3 class="font-display font-extrabold text-xl sm:text-2xl leading-tight tracking-tight text-slate-900">Georgina Tsakpornu</h3>
+                        <p class="mt-2 text-sm sm:text-[0.95rem] font-bold leading-snug text-ensign-800">General Director</p>
+                        <p class="text-sm text-slate-600 leading-relaxed mt-4">Leads country operations and coordinates with schools and local partners to ensure programs are delivered effectively.</p>
+                    </div>
+                </article>
+                <article class="bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-sm">
+                    <img src="assets/anthony-ladjedo.jpeg" alt="Anthony Ladjedo, Educator and School Partnerships Coordinator" class="w-full h-64 object-cover object-[center_30%]">
+                    <div class="p-6">
+                        <h3 class="font-display font-extrabold text-xl sm:text-2xl leading-tight tracking-tight text-slate-900">Anthony Ladjedo</h3>
+                        <p class="mt-2 text-sm sm:text-[0.95rem] font-bold leading-snug text-ensign-800">Educator &amp; School Partnerships Coordinator</p>
+                        <p class="text-sm text-slate-600 leading-relaxed mt-4">Supports education outreach and coordinates the Foundation’s partnerships with schools.</p>
+                    </div>
+                </article>
+                <article class="bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-sm">
+                    <img src="assets/ernest-tuffour-appiah.jpeg" alt="Ernest Tuffour Appiah" class="w-full h-64 object-cover object-[center_30%]">
+                    <div class="p-6">
+                        <h3 class="font-display font-extrabold text-xl sm:text-2xl leading-tight tracking-tight text-slate-900">Ernest Tuffour Appiah</h3>
+                        <p class="mt-2 text-sm sm:text-[0.95rem] font-bold leading-snug text-ensign-800">Role to be announced</p>
+                        <p class="text-sm text-slate-500 mt-4">Role details will be shared once confirmed.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-white border-t border-slate-200 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start pb-8 border-b border-slate-100">
+                <!-- Brand -->
+                <div class="md:col-span-5 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-ensign-800 text-white flex items-center justify-center font-display font-extrabold">
+                            EG
+                        </div>
+                        <div>
+                            <span class="font-display font-extrabold text-lg text-slate-900 block leading-none">Ensign Ghana Foundation</span>
+                            <span class="text-xs text-slate-500">Turning Plastic Waste into Hope</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-600 max-w-sm">
+                        Mitigating plastic litter across Ghana through school and hospital partnerships, empowering our sorting workforce, and giving back to society.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="md:col-span-4 space-y-2">
+                    <h4 class="font-display font-bold text-sm text-slate-900 uppercase tracking-wider">About Us</h4>
+                    <ul class="space-y-2 text-sm text-slate-600">
+                        <li><a href="#mission-overview" class="hover:text-ensign-800 transition-colors">Our Mission</a></li>
+                        <li><a href="#vision-card" onclick="navigateToSection('vision-card')" class="hover:text-ensign-800 transition-colors">Our Vision</a></li>
+                        <li><a href="#core-values-card" onclick="navigateToSection('core-values-card')" class="hover:text-ensign-800 transition-colors">Core Values</a></li>
+                        <li><a href="#team" class="hover:text-ensign-800 transition-colors">Meet Our Team</a></li>
+                        <li><a href="#partnerships" class="hover:text-ensign-800 transition-colors">School &amp; Hospital Partnerships</a></li>
+                    </ul>
+                </div>
+
+                <!-- Social & Tagline -->
+                <div class="md:col-span-3 space-y-3">
+                    <h4 class="font-display font-bold text-sm text-slate-900 uppercase tracking-wider">Connect With Us</h4>
+                    <div class="flex items-center gap-3">
+                        <a href="#contact" aria-label="Facebook" class="w-9 h-9 rounded-full bg-ensign-50 hover:bg-ensign-800 text-ensign-800 hover:text-white flex items-center justify-center transition-colors">
+                            <i data-lucide="facebook" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#contact" aria-label="Twitter" class="w-9 h-9 rounded-full bg-ensign-50 hover:bg-ensign-800 text-ensign-800 hover:text-white flex items-center justify-center transition-colors">
+                            <i data-lucide="twitter" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#contact" aria-label="Instagram" class="w-9 h-9 rounded-full bg-ensign-50 hover:bg-ensign-800 text-ensign-800 hover:text-white flex items-center justify-center transition-colors">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#contact" aria-label="Youtube" class="w-9 h-9 rounded-full bg-ensign-50 hover:bg-ensign-800 text-ensign-800 hover:text-white flex items-center justify-center transition-colors">
+                            <i data-lucide="youtube" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                    <p class="text-xs font-semibold text-slate-700 pt-1">
+                        Empowering communities, one plastic bottle at a time.
+                    </p>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
+                <p>&copy; <span id="year"></span> Ensign Ghana Foundation. All rights reserved.</p>
+                <p>Built for a Cleaner, Greener Ghana.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== INTERACTIVE MODAL FOR DONATE / PARTNER / VOLUNTEER ==================== -->
+    <div id="action-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-100 relative">
+            <button onclick="closeActionModal()" aria-label="Close modal" class="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="w-12 h-12 rounded-2xl bg-ensign-100 text-ensign-800 flex items-center justify-center mb-4">
+                <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+            </div>
+            <h3 id="modal-title" class="font-display font-extrabold text-2xl text-slate-900">Support Ensign Ghana Foundation</h3>
+            <p id="modal-desc" class="text-sm text-slate-600 mt-2 leading-relaxed">
+                Your contribution helps us manufacture and donate large plastic separation bins to schools and hospitals, while motivating our sorting team.
+            </p>
+            <div class="mt-6 space-y-3">
+                <a href="#contact" onclick="closeActionModal()" class="block w-full py-3.5 rounded-xl bg-ensign-800 hover:bg-ensign-900 text-white font-bold text-sm text-center shadow">
+                    Proceed to Contact &amp; Pledge Form
+                </a>
+                <button onclick="closeActionModal()" class="block w-full py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== INTERACTIVITY SCRIPTS ==================== -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        // Mobile Accordion Toggle for "Our Mission" -> Vision & Core Values
+        const mobileMissionToggle = document.getElementById('mobile-mission-toggle');
+        const mobileMissionSubmenu = document.getElementById('mobile-mission-submenu');
+        const mobileMissionChevron = document.getElementById('mobile-mission-chevron');
+
+        mobileMissionToggle.addEventListener('click', () => {
+            mobileMissionSubmenu.classList.toggle('hidden');
+            mobileMissionChevron.classList.toggle('rotate-180');
+        });
+
+        // Desktop Dropdown click accessibility support
+        const missionBtn = document.getElementById('mission-dropdown-btn');
+        const missionMenu = document.getElementById('mission-dropdown-menu');
+        missionBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = missionMenu.classList.contains('!visible');
+            if (isOpen) {
+                missionMenu.classList.remove('!visible', '!opacity-100', '!translate-y-0');
+                missionBtn.setAttribute('aria-expanded', 'false');
+            } else {
+                missionMenu.classList.add('!visible', '!opacity-100', '!translate-y-0');
+                missionBtn.setAttribute('aria-expanded', 'true');
+            }
+        });
+
+        document.addEventListener('click', () => {
+            missionMenu.classList.remove('!visible', '!opacity-100', '!translate-y-0');
+            missionBtn.setAttribute('aria-expanded', 'false');
+        });
+
+        // Smooth scroll & visual pulse highlight when selecting Vision or Core Values
+        function navigateToSection(elementId) {
+            const target = document.getElementById(elementId);
+            if (!target) return;
+            target.classList.remove('highlight-target');
+            void target.offsetWidth; // trigger reflow
+            target.classList.add('highlight-target');
+        }
+
+        // Modal controls for Donate / Partner / Volunteer CTAs
+        const actionModal = document.getElementById('action-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDesc = document.getElementById('modal-desc');
+
+        function openActionModal(type) {
+            if (type === 'partner') {
+                modalTitle.textContent = 'Request Bins for Your Institution';
+                modalDesc.textContent = 'Are you a school or hospital administrator in Ghana? Partner with Ensign Ghana Foundation to receive large plastic collection bins and waste separation sensitization.';
+            } else if (type === 'volunteer') {
+                modalTitle.textContent = 'Join Our Sorting & Awareness Team';
+                modalDesc.textContent = 'Join our motivated team collecting, sorting, and preparing bulk plastics for recycling companies while earning fair incentives.';
+            } else {
+                modalTitle.textContent = 'Donate to Sponsor Dustbins';
+                modalDesc.textContent = 'Every donation helps place new "Plastics Only" bins in Ghanaian schools and hospitals and supports community give-back initiatives.';
+            }
+            actionModal.classList.remove('hidden');
+        }
+
+        function closeActionModal() {
+            actionModal.classList.add('hidden');
+        }
+
+        // Contact form submission feedback (no alert())
+        const contactForm = document.getElementById('contact-form');
+        const formFeedback = document.getElementById('form-feedback');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            contactForm.reset();
+            formFeedback.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
